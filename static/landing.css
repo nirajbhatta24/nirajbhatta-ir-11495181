@@ -1,0 +1,273 @@
+/* ================================
+   Coventry CHCT Project Landing Page
+   Google Search / Scholar Inspired
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    background: #ffffff;
+    color: #202124;
+}
+
+/* Main Container */
+.landing-wrapper {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 90px 24px 70px;
+    text-align: center;
+}
+
+/* Main Heading */
+h1 {
+    font-size: 38px;
+    color: #202124;
+    font-weight: 500;
+    margin: 0 0 10px;
+    letter-spacing: -0.5px;
+}
+
+/* Google-style colored underline */
+h1::after {
+    content: "";
+    display: block;
+    width: 110px;
+    height: 4px;
+    margin: 16px auto 0;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        90deg,
+        #4285f4 0%,
+        #4285f4 25%,
+        #ea4335 25%,
+        #ea4335 50%,
+        #fbbc05 50%,
+        #fbbc05 75%,
+        #34a853 75%,
+        #34a853 100%
+    );
+}
+
+.subtitle {
+    color: #5f6368;
+    font-size: 16px;
+    margin-top: 18px;
+    margin-bottom: 55px;
+}
+
+/* Cards */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+}
+
+/* Individual Card */
+.task-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    text-decoration: none;
+    color: inherit;
+
+    background: #ffffff;
+
+    border: 1px solid #dadce0;
+    border-radius: 14px;
+
+    padding: 34px 30px;
+
+    text-align: left;
+
+    box-shadow:
+        0 1px 2px rgba(60, 64, 67, 0.08),
+        0 1px 3px rgba(60, 64, 67, 0.05);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* Google blue top accent */
+.task-card::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 24px;
+    right: 24px;
+
+    height: 4px;
+
+    background: #4285f4;
+
+    border-radius: 0 0 6px 6px;
+
+    opacity: 0;
+
+    transition: opacity 0.2s ease;
+}
+
+/* Task 2 green accent */
+.task-card-2::before {
+    background: #34a853;
+}
+
+/* Card Hover */
+.task-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #c6c9ce;
+
+    box-shadow:
+        0 4px 8px rgba(60, 64, 67, 0.10),
+        0 8px 24px rgba(60, 64, 67, 0.12);
+}
+
+.task-card:hover::before {
+    opacity: 1;
+}
+
+/* Icon */
+.task-icon {
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 26px;
+
+    background: #e8f0fe;
+
+    border-radius: 50%;
+
+    margin-bottom: 22px;
+}
+
+/* Task 2 icon */
+.task-card-2 .task-icon {
+    background: #e6f4ea;
+}
+
+/* Task Label */
+.task-card h2 {
+    margin: 0 0 7px;
+
+    font-size: 12px;
+
+    letter-spacing: 1.3px;
+
+    text-transform: uppercase;
+
+    color: #4285f4;
+
+    font-weight: 700;
+}
+
+.task-card-2 h2 {
+    color: #34a853;
+}
+
+/* Card Title */
+.task-card h3 {
+    margin: 0 0 14px;
+
+    font-size: 22px;
+
+    color: #202124;
+
+    font-weight: 500;
+}
+
+/* Description */
+.task-card p {
+    color: #5f6368;
+
+    font-size: 14px;
+
+    line-height: 1.65;
+
+    margin: 0 0 28px;
+
+    min-height: 70px;
+}
+
+/* Buttons */
+.task-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    align-self: flex-start;
+
+    margin-top: auto;
+
+    font-weight: 500;
+
+    font-size: 14px;
+
+    color: #ffffff;
+
+    background: #34a853;
+
+    border: 1px solid #34a853;
+
+    border-radius: 6px;
+
+    padding: 10px 18px;
+
+    transition:
+        background 0.15s ease,
+        box-shadow 0.15s ease,
+        transform 0.15s ease;
+}
+
+/* Button Hover */
+.task-card:hover .task-button {
+    background: #2d9148;
+
+    box-shadow: 0 2px 5px rgba(52, 168, 83, 0.25);
+}
+
+/* Small click effect */
+.task-card:active {
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+
+    .landing-wrapper {
+        padding: 55px 20px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .subtitle {
+        margin-bottom: 35px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .task-card {
+        padding: 28px 24px;
+    }
+
+    .task-card p {
+        min-height: auto;
+    }
+}

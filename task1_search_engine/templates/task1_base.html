@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}CHCT Publication Search{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('task1.static', filename='style.css') }}">
+</head>
+<body>
+    <a href="{{ url_for('landing') }}" class="back-home">&larr; Back to Home</a>
+    {% block content %}{% endblock %}
+</body>
+</html>

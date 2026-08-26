@@ -1,0 +1,20 @@
+{% extends "task1_base.html" %}
+{% block content %}
+<div class="home-wrapper">
+    <div class="home-center">
+        <h1 class="logo">CHCT<span class="logo-accent">search</span></h1>
+        <p class="tagline">Publications by members of Coventry University's Centre for
+            Healthcare and Community Transformation</p>
+        <form action="{{ url_for('task1.search') }}" method="get" class="search-form">
+            <input type="text" name="q" placeholder="Search publications, authors, topics..."
+                   autofocus autocomplete="off">
+            <button type="submit">Search</button>
+        </form>
+        <p class="stats">{{ total_docs }} publications indexed</p>
+        <p class="footer-note">
+            Source: <a href="https://pureportal.coventry.ac.uk/en/organisations/centre-for-healthcare-and-community-transformation/" target="_blank">
+            Coventry University PurePortal — CHCT</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

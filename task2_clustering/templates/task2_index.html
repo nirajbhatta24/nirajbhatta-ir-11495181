@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Document Clustering</title>
+<style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, Helvetica, sans-serif; background: #f5f6f8; margin: 0; color: #202124; }
+    .wrapper { max-width: 700px; margin: 0 auto; padding: 40px 20px; position: relative; }
+    .back-home {
+        position: absolute; top: 16px; left: 20px; font-size: 13px; color: #5f6368;
+    }
+    .back-home:hover { color: #1a3c6e; }
+    h1 { color: #1a3c6e; font-weight: 500; margin-top: 36px; }
+    .subtitle { color: #5f6368; font-size: 14px; margin-bottom: 24px; }
+    textarea {
+        width: 100%; min-height: 120px; padding: 12px; font-size: 15px;
+        border: 1px solid #dfe1e5; border-radius: 8px; resize: vertical; font-family: inherit;
+    }
+    button {
+        margin-top: 12px; padding: 10px 24px; background: #1a3c6e; color: #fff;
+        border: none; border-radius: 6px; font-size: 15px; cursor: pointer;
+    }
+    button:hover { background: #14304f; }
+    .card {
+        margin-top: 28px; background: #fff; border: 1px solid #e0e0e0;
+        border-radius: 10px; padding: 20px 24px;
+    }
+    .category-badge {
+        display: inline-block; padding: 6px 16px; border-radius: 20px;
+        background: #e8f0fe; color: #1a3c6e; font-weight: 600; font-size: 16px;
+    }
+    .badge-economics { background: #e6f4ea; color: #137333; }
+    .badge-entertainment { background: #fce8e6; color: #c5221f; }
+    .badge-politics { background: #e8f0fe; color: #1a3c6e; }
+    .distances { font-size: 13px; color: #5f6368; margin-top: 12px; }
+    .examples { margin-top: 16px; }
+    .examples h4 { margin-bottom: 6px; font-size: 14px; color: #444; }
+    .examples li { font-size: 13px; color: #555; margin-bottom: 4px; }
+    .error { color: #c5221f; margin-top: 16px; }
+    .stats { color: #80868b; font-size: 12px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+    <a href="{{ url_for('landing') }}" class="back-home">&larr; Back to Home</a>
+    <h1>Document Clustering Demo</h1>
+    <p class="subtitle">Paste a sentence or short document below and the model will assign it to
+        the closest cluster: <b>Economics</b>, <b>Entertainment</b>, or <b>Politics</b>
+        (TF-IDF + K-Means, trained on {{ total_docs }} documents).</p>
+
+    <form method="post">
+        <textarea name="document" placeholder="e.g. The central bank raised interest rates to fight inflation...">{{ text }}</textarea><br>
+        <button type="submit">Classify document</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if result %}
+    <div class="card">
+        <span class="category-badge badge-{{ result.category|lower }}">{{ result.category }}</span>
+        <div class="distances">
+            Cluster id: {{ result.cluster_id }} &middot;
+            Distance to each cluster centroid (lower = closer):
+            {% for cid, dist in result.distances.items() %}
+                cluster {{ cid }}: {{ '%.3f' % dist }}{% if not loop.last %}, {% endif %}
+            {% endfor %}
+        </div>
+        {% if result.examples %}
+        <div class="examples">
+            <h4>Similar training documents in this category:</h4>
+            <ul>
+                {% for ex in result.examples %}
+                <li>{{ ex }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <p class="stats">Model: TF-IDF vectoriser + K-Means (k=3) &middot; MongoDB-backed dataset</p>
+</div>
+</body>
+</html>
